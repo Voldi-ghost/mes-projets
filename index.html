@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Projets</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                        primary: '#6366f1', // Indigo
+                        accent: '#10b981',  // Emerald
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animation d'apparition */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Masquer les éléments filtrés */
+        .hidden-item {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-dark text-slate-300 font-sans min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="w-full bg-slate-900/50 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white tracking-tight">
+                <span class="text-primary">&lt;</span>Voldi<span class="text-white">Projet</span><span class="text-primary">/&gt;</span>
+            </a>
+            <div class="flex gap-4">
+                <a href="https://github.com/Voldi-ghost/" class="hover:text-primary transition-colors"><i class="fab fa-github text-xl"></i></a>
+                <a href="https://www.linkedin.com/in/voldi-mbu-b328a1247/" class="hover:text-blue-500 transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                <a href="mailto:mbuvoldi@gmail.com" class="hover:text-accent transition-colors"><i class="fas fa-envelope text-xl"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Intro -->
+    <section class="text-center py-16 px-4">
+        <div class="inline-block p-1 rounded-full bg-gradient-to-tr from-primary to-accent mb-6">
+            <img src="asset/profil.png" alt="Avatar" class="w-32 h-32 rounded-full bg-slate-900 border-4 border-slate-900">
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Bonjour, je suis <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Voldi MBU</span></h1>
+        <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-8">
+            Passionné par le développement web, mobile et le graphique design. 
+            Voici une collection de mes projets personnels, mes contributions et mes design.
+        </p>
+        
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-8" id="filters">
+            <button onclick="filterProjects('all')" class="filter-btn active bg-primary text-white px-6 py-2 rounded-full text-sm font-semibold transition-all hover:opacity-90 ring-2 ring-primary ring-offset-2 ring-offset-dark">
+                Tout voir
+            </button>
+            <button onclick="filterProjects('dev')" class="filter-btn bg-card text-slate-300 hover:text-white px-6 py-2 rounded-full text-sm font-semibold transition-all hover:bg-slate-700">
+                <i class="fas fa-code mr-2"></i>Dév & Apps
+            </button>
+            <button onclick="filterProjects('network')" class="filter-btn bg-card text-slate-300 hover:text-white px-6 py-2 rounded-full text-sm font-semibold transition-all hover:bg-slate-700">
+                <i class="fas fa-network-wired mr-2"></i>Graphique et web design
+            </button>
+            <button onclick="filterProjects('participation')" class="filter-btn bg-card text-slate-300 hover:text-white px-6 py-2 rounded-full text-sm font-semibold transition-all hover:bg-slate-700">
+                <i class="fas fa-users mr-2"></i>Participations
+            </button>
+        </div>
+    </section>
+
+    <!-- Grid de Projets -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 pb-20 w-full">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Carte 1 : Projet Dev -->
+            <article class="project-card bg-card rounded-xl overflow-hidden border border-slate-700 hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 group" data-category="dev">
+                <div class="h-40 bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
+                    <i class="fas fa-laptop-code text-5xl text-blue-400 group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-blue-400 uppercase tracking-wider bg-blue-400/10 px-2 py-1 rounded">Développement</span>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Site pour la boite t-change</h3>
+                    <p class="text-sm text-slate-400 mb-4">La Société T-CHANGE S.A.R.L. est une entreprise basée au Sénégal avec une branche en RDC </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">HTML</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">CSS</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">JS</span>
+                    </div>
+                    <a href="https://t-change.org" class="block w-full text-center py-2 bg-slate-700 hover:bg-primary text-white rounded-lg transition-colors font-medium">
+                        Voir le projet
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Carte 2 : Projet Dev -->
+            <article class="project-card bg-card rounded-xl overflow-hidden border border-slate-700 hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 group" data-category="dev">
+                <div class="h-40 bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
+                    <i class="fas fa-laptop-code text-5xl text-blue-400 group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-blue-400 uppercase tracking-wider bg-blue-400/10 px-2 py-1 rounded">Développement</span>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Projet en freelance</h3>
+                    <p class="text-sm text-slate-400 mb-4">Postopage est un projet freelance qui consiste à la création page pour soutenir les événements</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">HTML</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">CSS</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">JS</span>
+                    </div>
+                    <a href="https://postopage.com" class="block w-full text-center py-2 bg-slate-700 hover:bg-primary text-white rounded-lg transition-colors font-medium">
+                        Voir le projet
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Carte 3 : Projet Dev -->
+            <article class="project-card bg-card rounded-xl overflow-hidden border border-slate-700 hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 group" data-category="dev">
+                <div class="h-40 bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
+                    <i class="fas fa-laptop-code text-5xl text-blue-400 group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-blue-400 uppercase tracking-wider bg-blue-400/10 px-2 py-1 rounded">Développement</span>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Site de l'entreprise Pigmakuba</h3>
+                    <p class="text-sm text-slate-400 mb-4">Pigmakuba est une entreprise congolaise de décoration interieur et de peinture</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">HTML</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">CSS</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">JS</span>
+                    </div>
+                    <a href="https://laquality.github.io/pigmakuba" class="block w-full text-center py-2 bg-slate-700 hover:bg-primary text-white rounded-lg transition-colors font-medium">
+                        Voir le projet
+                    </a>
+                </div>
+            </article>
+
+            <!-- Carte inu : Projet Réseau -->
+            <!-- <article class="project-card bg-card rounded-xl overflow-hidden border border-slate-700 hover:border-accent transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 group" data-category="network">
+                <div class="h-40 bg-gradient-to-br from-emerald-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
+                    <i class="fas fa-server text-5xl text-emerald-400 group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider bg-emerald-400/10 px-2 py-1 rounded">Réseau</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Architecture LAN Ententreprise</h3>
+                    <p class="text-sm text-slate-400 mb-4">Conception et simulation d'un réseau sécurisé avec VLANs et DMZ sous Packet Tracer.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">Cisco</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">VLAN</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">Sécurité</span>
+                    </div>
+                    <a href="#" class="block w-full text-center py-2 bg-slate-700 hover:bg-accent text-white rounded-lg transition-colors font-medium">
+                        Voir la doc
+                    </a>
+                </div>
+            </article> -->
+
+            <!-- Carte 3 : Participation -->
+            <article class="project-card bg-card rounded-xl overflow-hidden border border-slate-700 hover:border-purple-500 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20 group" data-category="participation">
+                <div class="h-40 bg-gradient-to-br from-purple-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
+                    <i class="fas fa-medal text-5xl text-purple-400 group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-purple-400 uppercase tracking-wider bg-purple-400/10 px-2 py-1 rounded">Hackathon</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Certification Meta</h3>
+                    <p class="text-sm text-slate-400 mb-4">Participation à une formation de dev front-end de Méta dispensé sur la plateforme américaine Coursera</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">Introduction web</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">CSS avancé</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">JS</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">Versionning</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">React</span>
+                    </div>
+                    <a href="https://www.linkedin.com/in/voldi-mbu-b328a1247/details/certifications/" class="block w-full text-center py-2 bg-slate-700 hover:bg-purple-600 text-white rounded-lg transition-colors font-medium">
+                        Voir le certificat
+                    </a>
+                </div>
+            </article>
+
+             <!-- Carte 4 : Projet graphique -->
+             <!-- <article class="project-card bg-card rounded-xl overflow-hidden border border-slate-700 hover:border-accent transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 group" data-category="network">
+                <div class="h-40 bg-gradient-to-br from-cyan-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
+                    <i class="fas fa-shield-halved text-5xl text-cyan-400 group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider bg-cyan-400/10 px-2 py-1 rounded">Sécurité</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2"></h3>
+                    <p class="text-sm text-slate-400 mb-4">Mise en place d'un pare-feu open source pour filtrer le trafic d'un petit bureau.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">PfSense</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">VPN</span>
+                    </div>
+                    <a href="#" class="block w-full text-center py-2 bg-slate-700 hover:bg-cyan-600 text-white rounded-lg transition-colors font-medium">
+                        Voir la config
+                    </a>
+                </div>
+            </article> -->
+
+            <!-- Carte 5 : Projet Dev -->
+            <article class="project-card bg-card rounded-xl overflow-hidden border border-slate-700 hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 group" data-category="dev">
+                <div class="h-40 bg-gradient-to-br from-indigo-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
+                    <i class="fas fa-mobile-alt text-5xl text-indigo-400 group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider bg-indigo-400/10 px-2 py-1 rounded">App Mobile</span>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">App E-commerce des produits agricoles</h3>
+                    <p class="text-sm text-slate-400 mb-4">Develloppement d'une application mobile d'E-commerce permettant aux acteurs agricoles de vendre leurs produits à des particuliers</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">Flutter</span>
+                        <span class="px-2 py-1 text-xs rounded bg-slate-700 text-slate-300">Laravel</span>
+                    </div>
+                    <a href="https://github.com/Voldi-ghost/ferme_ecommerce" class="block w-full text-center py-2 bg-slate-700 hover:bg-primary text-white rounded-lg transition-colors font-medium">
+                        Pas encore deployé
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h2 class="text-xl font-bold text-white mb-4">Intéressé par mon profil ?</h2>
+            <p class="text-slate-400 mb-6">Je suis toujours ouvert à de nouvelles opportunités et collaborations.</p>
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="https://www.linkedin.com/in/voldi-mbu-b328a1247/" class="text-2xl text-slate-400 hover:text-white hover:scale-110 transition-transform"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Voldi-ghost/" class="text-2xl text-slate-400 hover:text-white hover:scale-110 transition-transform"><i class="fab fa-github"></i></a>
+                <!-- <a href="#" class="text-2xl text-slate-400 hover:text-white hover:scale-110 transition-transform"><i class="fab fa-facebook"></i></a> -->
+            </div>
+            <p class="text-slate-600 text-sm">© 2025 Mon Portfolio. Fait avec <i class="fas fa-heart text-red-500 mx-1"></i> et du code.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Mise à jour de l'apparence des boutons
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(category)) {
+                    btn.classList.add('bg-primary', 'text-white', 'ring-2', 'ring-primary', 'ring-offset-2', 'ring-offset-dark');
+                    btn.classList.remove('bg-card', 'text-slate-300');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-white', 'ring-2', 'ring-primary', 'ring-offset-2', 'ring-offset-dark');
+                    btn.classList.add('bg-card', 'text-slate-300');
+                }
+            });
+
+            // Logique de filtrage avec animation
+            cards.forEach(card => {
+                // Reset animation
+                card.classList.remove('fade-in');
+                void card.offsetWidth; // Trigger reflow
+
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden-item');
+                    card.classList.add('fade-in');
+                } else {
+                    card.classList.add('hidden-item');
+                }
+            });
+        }
+        
+        // Initialiser l'animation au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('fade-in');
+            });
+        });
+    </script>
+</body>
+</html>
